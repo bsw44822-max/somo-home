@@ -328,7 +328,7 @@ fix();
 /* 같은 게임을 창 둘에 열어도 깬 판이 뒤로 안 감 = 저장할 때마다 번호(rev)를 올리고, 다른 창이 그 사이 더 적은 것이 있고 뒤처지지 않으면 그것을 읽어 옴 */
 let svN=0,REV=S.rev||0;
 function pull(){const o=rd(KEY);if(!o||!((o.rev||0)>REV)||!(o.lv>=S.lv))return false;REV=o.rev;Object.assign(S,o);fix();setTimeout(()=>{dirty=1;loadPics();texts()},0);return true}
-function save(q,f){if(FAST)return true;if(!f&&pull())return true;try{const o=rd(KEY);S.rev=REV=Math.max(REV,o&&o.rev||0)+1;localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){if(!q&&!svN++)setTimeout(()=>toast(T('nosave'),4200),50);return false}}
+function save(q,f){if(FAST)return true;if(!f&&pull())return true;try{const o=rd(KEY);S.rev=REV=Math.max(REV,o&&o.rev||0)+1;localStorage.setItem(KEY,JSON.stringify(S));clearTimeout(save.t);save.t=setTimeout(()=>{try{tag()}catch(e){}},400);return true}catch(e){if(!q&&!svN++)setTimeout(()=>toast(T('nosave'),4200),50);return false}}
 const TX={
 th:{title:'ปราสาทเหมียว',level:'ด่าน {n}',sp:'ด่านพิเศษ',target:'เป้าหมาย',moves:'ตาที่เหลือ',reward:'รางวัล',play:'เล่น',pick:'เลือกตัวช่วยก่อนเริ่ม (ฟรี)',streak:'ชนะติดกัน',
  win:'เก่งมาก!',well:'ยอดเยี่ยม!',next:'ด่านต่อไป',deco:'แต่งปราสาท',home:'กลับปราสาท',
@@ -340,7 +340,7 @@ th:{title:'ปราสาทเหมียว',level:'ด่าน {n}',sp:'�
  tk:{h:'จรวด',p:'กังหัน',b:'ระเบิด',r:'ลูกบอลสายรุ้ง'},tp:{h:'เรียง 4 ชิ้นในแถวเดียว',p:'เรียงเป็นสี่เหลี่ยม 4 ชิ้น',b:'เรียงเป็นรูป L หรือ T',r:'เรียง 5 ชิ้นในแถวเดียว'},
  t1:'ปัดสลับให้เหมือนกัน 3 ชิ้น ข้างกล่องไม้',t5:'จับคู่บนพรม เพื่อเก็บพรม',t8:'จับคู่ชิ้นที่ติดฟองสบู่ เพื่อให้ฟองแตก',t11:'จับคู่ข้างดอกตูม 3 ครั้ง ให้ดอกไม้บาน',t13:'พาคัพเค้กลงไปแถวล่างสุดนะ',t16:'จับคู่สีเดียวกับขวดโหล ข้างๆ ขวด',t18:'จับคู่ข้างเค้กก้อนใหญ่ จนกว่าจะหมด',t20:'แถวที่มีลูกศรจะเลื่อนทุกครั้งที่เล่น',
  letter:'ถึงที่รัก 💌',letterp:'รู้ว่าเธอชอบเล่นเกมจับคู่มาก\nแต่หงุดหงิดที่ตาหมดเร็วเกินไป\nเลยทำเกมนี้ให้เธอโดยเฉพาะเลยนะ\nเล่นได้ไม่จำกัด ไม่ต้องรอหัวใจ\nไม่ต้องเสียเงินสักบาท\nตาหมดเมื่อไหร่ก็กดเติมฟรีได้เลยนะ 💕',start:'เริ่มเล่นเลย',
- ins:'ใส่ไว้ที่หน้าจอโฮมก่อนนะ',insp:'1. กดปุ่มแชร์ของ Safari (ถ้าไม่เห็น กดปุ่มเมนูหน้าก่อน)\n2. เลือก "เพิ่มไปยังหน้าจอโฮม"\n3. เปิดเกมจากไอคอนน้องเหมียว\nทำแบบนี้แล้วด่านที่เล่นไว้จะไม่หาย',insx:'เล่นตรงนี้เลย',
+ ins:'ใส่ไว้ที่หน้าจอโฮมก่อนนะ',insp:'1. กดปุ่มแชร์ของ Safari (ถ้าไม่เห็น กดปุ่มเมนูหน้าก่อน)\n2. เลือก "เพิ่มไปยังหน้าจอโฮม"\n3. เปิดเกมจากไอคอนน้องเหมียว\nทำแบบนี้แล้วด่านที่เล่นไว้จะไม่หาย',insm:'ตอนนี้เปิดอยู่ในแชทนะ\n1. กดปุ่ม ··· ที่มุมจอ\n2. เลือกเปิดใน Safari หรือเบราว์เซอร์\n3. กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"\nด่านที่เล่นไว้จะตามไปด้วย',insx:'เล่นตรงนี้เลย',
  bk:'สำรองข้อมูล',bkp:'คัดลอกรหัสนี้เก็บไว้ ถ้าเปลี่ยนเครื่องหรือข้อมูลหาย เอามาวางตรงนี้ได้เลย',copy:'คัดลอกรหัส',copied:'คัดลอกแล้ว',paste:'วางรหัส',badcode:'รหัสนี้ใช้ไม่ได้นะ',okcode:'ได้ข้อมูลกลับมาแล้ว!',
  hard1:'ด่านยาก',hard2:'ด่านโหดสุดๆ',partyT:'ปาร์ตี้เหรียญ',partyp:'12 ตา ระเบิดให้เต็มที่!',newg:'ของใหม่!',tapgo:'แตะเพื่อเริ่มเล่น',opened:'ประตูเปิดแล้ว!',nodoor:'ต้องเก็บกุญแจให้ครบก่อนนะ',badpic:'เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะ',nosave:'ที่เก็บข้อมูลเต็ม บันทึกไม่ได้ ลองใช้รูปที่เล็กกว่านี้นะ',wardf:'เปลี่ยนชุดแล้ว แต่ตอนนี้ใช้รูปของเธออยู่นะ',
  newp:'ปราสาทใหม่มาแล้ว!\nด่านที่เล่นไว้ยังอยู่ครบ\nดาวก็คืนให้แล้ว เอาไปแต่งปราสาทใหม่ได้เลยนะ',newt:'เกมโฉมใหม่มาแล้ว 🎀',newb:'ไปดูกันเลย'},
@@ -354,7 +354,7 @@ ko:{title:'냥이 성',level:'{n}판',sp:'특별 판',target:'목표',moves:'남
  tk:{h:'로켓',p:'바람개비',b:'폭탄',r:'무지개 구슬'},tp:{h:'한 줄로 4개',p:'네모로 4개',b:'L자나 T자로 5개',r:'한 줄로 5개'},
  t1:'나무 상자 옆에서 같은 것 3개를 맞춰',t5:'카펫 위에서 맞추면 카펫이 걷혀',t8:'비눗방울에 든 것을 맞추면 방울이 터져',t11:'꽃봉오리 옆에서 3번 맞추면 꽃이 펴',t13:'컵케이크를 맨 아래로 내려 줘',t16:'유리병과 같은 색을 병 옆에서 맞춰',t18:'큰 케이크 옆에서 다 먹을 때까지 맞춰',t20:'화살표 줄은 한 번 할 때마다 옆으로 움직여',
  letter:'자기에게 💌',letterp:'짝 맞추기 게임 좋아하는데\n너무 조금만 하게 해 줘서 짜증 났지\n그래서 이 게임을 따로 만들었어\n하트 안 기다려도 되고 돈도 안 들어\n횟수가 떨어지면 언제든 공짜로 채워 💕',start:'시작하기',
- ins:'먼저 홈 화면에 넣어 줘',insp:'1. 사파리의 공유 버튼을 눌러\n2. "홈 화면에 추가"를 골라\n3. 냥이 아이콘으로 게임을 열어\n이렇게 해야 깬 판이 안 지워져',insx:'그냥 여기서 하기',
+ ins:'먼저 홈 화면에 넣어 줘',insp:'1. 사파리의 공유 버튼을 눌러\n2. "홈 화면에 추가"를 골라\n3. 냥이 아이콘으로 게임을 열어\n이렇게 해야 깬 판이 안 지워져',insm:'지금은 메신저 안에서 열렸어\n1. 화면 구석의 ··· 를 눌러\n2. 사파리나 브라우저에서 열기를 골라\n3. 공유 버튼을 눌러 "홈 화면에 추가"를 골라\n깬 판도 같이 따라가',insx:'그냥 여기서 하기',
  bk:'기록 옮기기',bkp:'이 글자를 복사해 둬. 폰을 바꾸거나 기록이 사라지면 여기에 붙여 넣으면 돼',copy:'글자 복사',copied:'복사했어',paste:'붙여 넣기',badcode:'이 글자로는 안 돼',okcode:'기록을 되찾았어!',
  hard1:'어려운 판',hard2:'아주 어려운 판',partyT:'동전 잔치',partyp:'12번 동안 마음껏 터뜨려!',newg:'새로 나왔어!',tapgo:'눌러서 시작',opened:'문이 열렸어!',nodoor:'열쇠를 다 모아야 열려',badpic:'이 그림은 못 열어. 다른 걸 골라 봐',nosave:'폰 저장 자리가 꽉 찼어. 더 작은 그림을 골라 봐',wardf:'옷은 바꿨는데 지금은 네 그림이 나오고 있어',
  newp:'새 성이 생겼어!\n깬 판은 그대로 있어\n별도 돌려줬으니까 새 성을 꾸며 줘',newt:'새로워졌어 🎀',newb:'보러 가자'}};
@@ -1574,7 +1574,7 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),APP=navigator.standalone=
 /* 홈 화면에 넣은 아이콘은 이 주소로 열림 → 주소 뒤에 지금 기록을 달아 둠 */
 function tag(){if(APP||!/^http/.test(location.protocol))return;try{history.replaceState(null,'',location.pathname+'?s='+code())}catch(e){}}
 function backup(){modal(T('bk'),`<p>${T('bkp')}</p><textarea class="cdx" spellcheck="false"></textarea><button class="btn" data-a="c">${T('copy')}</button><button class="btn u" data-a="p">${T('paste')}</button>`,{c(){const e=CD.querySelector('.cdx');e.value=code();e.focus();e.select();const ok=()=>toast(T('copied'));if(navigator.clipboard)navigator.clipboard.writeText(e.value).then(ok,()=>{});else{try{document.execCommand('copy');ok()}catch(_){}}},p(){const e=CD.querySelector('.cdx'),o=decode(e.value);if(!o){sfx.bad();toast(T('badcode'));return}adopt(o);save(0,1);sfx.buy();closeM();goHome();toast(T('okcode'),3000)}},setModal);CD.querySelector('.cdx').value=code()}
-function install(){tag();modal(T('ins'),FC+`<p class="tx ls">${T('insp')}</p><button class="btn u" data-a="x">${T('insx')}</button>`,{x(){S.ins=1;save();closeM();first()}});face(0)}
+function install(){tag();modal(T('ins'),FC+`<p class="tx ls">${T(/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//.test(navigator.userAgent)?'insm':'insp')}</p><button class="btn u" data-a="x">${T('insx')}</button>`,{x(){S.ins=1;save();closeM();first()}});face(0)}
 function first(){if(CAME){CAME=false;save();toast(T('okcode'),3000)}if(!S.letter)picModal(1);else if(!rd(KEY)&&S.lv>1){save();modal(T('newt'),FC+`<p class="tx">${T('newp')}</p><button class="btn" data-a="x">${T('newb')}</button>`,{x(){closeM();picModal(2)}});face(1)}}
 /* ===== 손가락 ===== */
 let dr=null;
